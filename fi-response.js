@@ -21,7 +21,7 @@
     const inc = m.incomeAvgCents > 0 ? m.incomeAvgCents : null, hasExp = d.reference.months > 0, exp = m.expenseAvgCents || 0;
     const commit = Math.round(d.commitments.months.slice(0, 3).reduce((a, x) => a + x.cents, 0) / 3);
     return {
-      snap, d, m, L, ent: ent || {}, text, inc, hasExp, exp, commit,
+      snap, d, m, L, ent: ent || {}, text, inc, hasExp, exp, commit, opt: opt || {},
       F: opt && opt.hide ? () => 'R$ ••••' : M.format,
       cashFree: d.balance.toDateCents - L.dueNowCents,
       budgetLeft: inc != null ? inc - d.month.expenseCents : null,
@@ -268,6 +268,6 @@
   }
   const SUGGESTED = ['Quanto posso gastar este mês?', 'Estou gastando demais?', 'Onde estou gastando mais?', 'Posso comprar um celular de R$ 2.000?', 'Quanto estou devendo nos cartões?', 'Quanto preciso economizar por mês?', 'E se minha renda cair 30%?', 'Como organizar minhas finanças?'];
 
-  FI.response = { answer, recommendations, register, SUGGESTED, build };
+  FI.response = { answer, recommendations, register, SUGGESTED, build, get: id => R[id] || null, H: { p, kv, ul, warn, ans, verdict, pc, ym2 } };
   if (typeof module !== 'undefined') module.exports = FI.response;
 })(typeof window !== 'undefined' ? window : globalThis);
